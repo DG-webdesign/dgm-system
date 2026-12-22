@@ -352,7 +352,7 @@ footer .f-nav{display:flex;flex-wrap:wrap;gap:18px}footer .f-nav a{color:var(--m
 <h2>Как устроен матричный модуль</h2>
 <div class="split">
 <figure class="fig mx" id="mx" style="margin:0">
-<svg viewBox="0 0 560 384" role="img" aria-labelledby="mx-ttl"><title id="mx-ttl">Матричный модуль по слоям: охлаждающая алюминиевая панель отводит тепло назад, матрица светодиодов из двух рабочих контуров, светофильтр и камень, через который проходит ровный свет</title>
+<svg viewBox="0 0 560 384" role="img" aria-labelledby="mx-ttl"><title id="mx-ttl">Матричный модуль по слоям: охлаждающая алюминиевая панель отводит тепло назад, светодиодная матрица с основным и резервным контурами, светофильтр и камень, через который проходит ровный свет</title>
 <defs>
 <radialGradient id="mxG1"><stop offset="0" stop-color="#fdc68c" stop-opacity=".9"/><stop offset="1" stop-color="#fdc68c" stop-opacity="0"/></radialGradient>
 <radialGradient id="mxG2"><stop offset="0" stop-color="#fff1dc" stop-opacity=".85"/><stop offset="1" stop-color="#fff1dc" stop-opacity="0"/></radialGradient>
@@ -368,9 +368,9 @@ footer .f-nav{display:flex;flex-wrap:wrap;gap:18px}footer .f-nav a{color:var(--m
 <g font-family="Manrope,'Helvetica Neue',Arial,sans-serif" font-size="14"><text id="mx-th" fill="#d98a5f" opacity="0">отвод тепла</text><text id="mx-tl" fill="#fdc68c" text-anchor="end" opacity="0">ровный свет</text></g>
 </svg>
 <figcaption>
-<div class="mx-ctl" role="group" aria-label="Рабочие контуры матрицы"><button type="button" class="mx-b" id="mx-b1" aria-pressed="true"><i style="background:#fdc68c"></i>Контур 1</button><button type="button" class="mx-b" id="mx-b2" aria-pressed="true"><i style="background:#fff1dc"></i>Контур 2</button></div>
+<div class="mx-ctl" role="group" aria-label="Выбор контура на схеме"><button type="button" class="mx-b" id="mx-b1" aria-pressed="true"><i style="background:#fdc68c"></i>Основной</button><button type="button" class="mx-b" id="mx-b2" aria-pressed="false"><i style="background:#fff1dc"></i>Резервный</button></div>
 <p class="mx-st" id="mx-st" aria-live="polite"></p>
-Охлаждение модулей и второй резервный контур матрицы обеспечивают долговечную работу и сохранность камня на десятилетия</figcaption></figure>
+Выберите слой на схеме или в списке, чтобы рассмотреть его отдельно.</figcaption></figure>
 <ol class="layers mx-list">
 <li data-i="0" tabindex="0"><div><b>Охлаждающая алюминиевая панель</b><span>Алюминиевый композит и HIPS-стекло, склеенные полимерными составами</span></div></li>
 <li data-i="1" tabindex="0"><div><b>Матрица светодиодов</b><span>Светодиоды с высокой плотностью размещения</span></div></li>
@@ -390,7 +390,7 @@ footer .f-nav{display:flex;flex-wrap:wrap;gap:18px}footer .f-nav a{color:var(--m
 <div><strong>17–42 мм</strong><span>Толщина модуля</span></div>
 </div>
 <table>
-<tr><th>Резервирование SMD-модулей</th><td>два модуля в изделии (резервный контур)</td></tr>
+<tr><th>Контуры подсветки</th><td>основной и резервный, работают по отдельности</td></tr>
 <tr><th>Класс защиты от поражения током</th><td>II</td></tr>
 <tr><th>Параметры электросети</th><td>210–230 В, 50 Гц</td></tr>
 <tr><th>Максимальная мощность на 1 м²</th><td>120–220 Вт (в разных комплектациях)</td></tr>
@@ -403,7 +403,7 @@ footer .f-nav{display:flex;flex-wrap:wrap;gap:18px}footer .f-nav a{color:var(--m
 
 <section id="kit"><div class="wrap">
 <h2>Комплект поставки</h2>
-<p class="sub">Заявленные свойства обеспечивает только полный комплект: потеря или поломка любого компонента остановит подсветку.</p>
+<p class="sub">Для работы подсветки нужен полный комплект. Если основной контур выйдет из строя, специалист может переключить подсветку на <a href="/articles/rezervnyy-kontur-podsvetki-kamnya/">резервный контур</a> без демонтажа камня.</p>
 <ol class="layers" style="max-width:720px;margin-top:56px">
 <li><div><b>Матричные модули</b><span>Изготавливаются по индивидуальным, заранее согласованным размерам</span></div></li>
 <li><div><b>Система электропитания и управления яркостью</b><span>Блоки питания, усилители и контроллер, кабель подключения к сети 220 В</span></div></li>
@@ -554,7 +554,7 @@ var L=[].slice.call(fig.querySelectorAll('.mx-l')),list=document.querySelector('
 var stone=document.getElementById('mx-stone'),glow=document.getElementById('mx-glow'),heat=document.getElementById('mx-heat'),hp=heat.querySelectorAll('path');
 var th=document.getElementById('mx-th'),tl=document.getElementById('mx-tl'),marks=document.getElementById('mx-marks'),ledG=document.getElementById('mx-leds');
 var st=document.getElementById('mx-st'),b1=document.getElementById('mx-b1'),b2=document.getElementById('mx-b2');
-var c=[true,true],e=0,shown=-1;
+var c=[true,false],e=0,shown=-1;
 function mk(n,a,p){var x=document.createElementNS(NS,n);for(var k in a)x.setAttribute(k,a[k]);if(p)p.appendChild(x);return x}
 var leds=[];
 var RN=12,QN=5;for(var r=0;r<RN;r++)for(var q=0;q<QN;q++){var ci=(r+q)%2,u=18+q*21,v=15+r*20,g=mk('g',{},ledG);
@@ -576,8 +576,8 @@ l.querySelector('.mx-sd').setAttribute('points',P([[d0,Y],[d1,Y],[d1,Y+H],[d0,Y+
 l.querySelector('.mx-tp').setAttribute('points',P([[d0,Y],[d1,Y],[d1+W,Y-K],[d0+W,Y-K]]));
 l.querySelector('.mx-f').setAttribute('transform','matrix(1,'+(-K/W).toFixed(4)+',0,1,'+d1.toFixed(1)+','+Y+')');
 xs.push(d1);x=d1+gap;}
-var on=(c[0]?1:0)+(c[1]?1:0),k=on===2?1:on?.8:0;
-leds.forEach(function(d){var lit=c[d.c]&&light>d.th;d.sq.setAttribute('fill',lit?d.col:'#8c847a');d.g.setAttribute('opacity',lit?.9:0)});
+var on=1,k=1;
+leds.forEach(function(d){var lit=light>d.th;d.sq.setAttribute('fill',lit?'#ffd399':'#8c847a');d.g.setAttribute('opacity',lit?.9:0)});
 var lum=light*k;stone.style.setProperty('--lum',(.04+lum*.86).toFixed(3));
 var sx=xs[3];glow.setAttribute('points',P([[sx+40,Y+10],[sx+W+60,Y-K+10],[sx+W+60,Y-K+H-10],[sx+40,Y+H-10]]));glow.setAttribute('opacity',(lum*.55).toFixed(3));
 var px=xs[0]-T[0]-6;for(i=0;i<3;i++){var yy=Y+60+i*62;hp[i].setAttribute('d','M'+px.toFixed(1)+' '+yy+'q-8 -6 -16 0t-16 0t-16 0h-14');}
@@ -588,10 +588,15 @@ var mo=cl((e-.6)/.2);
 for(i=0;i<4;i++){var ax=xs[i]+W*.32,ay=Y-K*.32,mx=xs[i]+W*.32,my=22;
 M[i].ln.setAttribute('d','M'+ax.toFixed(1)+' '+(ay-2).toFixed(1)+'V'+(my+11));M[i].c.setAttribute('cx',mx.toFixed(1));M[i].c.setAttribute('cy',my);M[i].t.setAttribute('x',mx.toFixed(1));M[i].t.setAttribute('y',my+4.5);M[i].g.style.opacity=mo.toFixed(2);}
 }
-function status(){var on=(c[0]?1:0)+(c[1]?1:0);
-st.textContent=on===2?'':on===1?'Контур '+(c[0]?2:1)+' отключён — второй контур продолжает светить, камень не гаснет и не покрывается пятнами.':'Оба контура отключены. В реальном изделии одновременный отказ двух контуров маловероятен.';
+function status(){st.textContent=c[0]?'Работает основной контур. Резервный выключен. Выберите «Резервный», чтобы увидеть переключение на схеме.':'Теперь работает резервный контур. Основной выключен. Панно снова подсвечено без демонтажа камня.';
 b1.setAttribute('aria-pressed',c[0]);b2.setAttribute('aria-pressed',c[1]);draw();}
-b1.addEventListener('click',function(){c[0]=!c[0];status()});b2.addEventListener('click',function(){c[1]=!c[1];status()});
+function chooseCircuit(i){
+  c=[i===0,i===1];
+  status();
+}
+b1.addEventListener('click',function(){chooseCircuit(0)});
+b2.addEventListener('click',function(){chooseCircuit(1)});
+status();
 function hl(i){if(i===shown)return;shown=i;
 fig.classList.toggle('hl',i>=0);list.classList.toggle('hl',i>=0);
 L.forEach(function(l,j){l.classList.toggle('on',j===i)});M.forEach(function(m,j){m.g.classList.toggle('on',j===i)});items.forEach(function(it,j){it.classList.toggle('on',j===i)});}
